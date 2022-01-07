@@ -88,7 +88,8 @@ public class BuyBookRequest {
         this.bookName = bookName;
     }
 }
-
+```
+```
 public class BuyBookResponse {
 
     public Status status;
@@ -110,7 +111,8 @@ public class BuyBookResponse {
         REJECTED
     }
 }
-
+```
+```
 public class GetAvailableBookRequest {
 
     private int bookId;
@@ -127,7 +129,8 @@ public class GetAvailableBookRequest {
         this.bookId = bookId;
     }
 }
-
+```
+```
 public class GetAvailableBookResponse {
 
     private int count;
@@ -147,6 +150,4 @@ public class GetAvailableBookResponse {
         this.count = count;
     }
 }
-
-
 ```
