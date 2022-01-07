@@ -1,6 +1,6 @@
 # Spring Cloud Contract Testing
 ## Work flow for book store scenario
-### Write a Failing Consumer-Side Test & Implement it
+### **Section-1 : ** Write a Failing Consumer-Side Test & Implement it
 1. Create a consumer project using [start.spring.io](https://start.spring.io) 
 * name: BookstoreOrderConsumer
 * group: com.bookstore
@@ -153,7 +153,7 @@ public class GetAvailableBookResponse {
 }
 ```
 5. Run the test again and see the assertion changed as Connection Refused error.
-### Contract Creation Workflow
+### **Section-2 : ** Contract Creation Workflow
 1. Create a provide project using [start.spring.io](https://start.spring.io) 
 * name: BookStoreInventoryProvider
 * group: com.bookstore
@@ -228,7 +228,7 @@ Add @AutoConfigureStubRunner annotation with the indicated fields below:
 		stubsMode = StubRunnerProperties.StubsMode.LOCAL)
 ```
 3. Fix failing test pass
-### Switch Back to the Provider side
+### **Section-3 : ** Switch Back to the Provider side
 1. Use Spring Cloud Contract Verifier to generate contract verification tests
     * analyze contract verification tests
     * look at target/generated-test-sources/contracts...
