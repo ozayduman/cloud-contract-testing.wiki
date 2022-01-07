@@ -1,0 +1,1 @@
+@2022 Özay Duman, All rights reserved. 
