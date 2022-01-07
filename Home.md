@@ -55,7 +55,8 @@ public class BookStoreOrderController {
     @PostMapping(value = "/order-book", consumes = MediaType.APPLICATION_JSON_VALUE)
     public BuyBookResponse orderBook(@RequestBody BuyBookRequest buyBookRequest) throws IOException {
 
-        GetAvailableBookResponse getAvailableBookResponse = restTemplate.postForObject("http://localhost:8080/get-available-book-count", new GetAvailableBookRequest(buyBookRequest.getBookId()), GetAvailableBookResponse.class);
+        GetAvailableBookResponse getAvailableBookResponse = restTemplate.postForObject("http://localhost:8080/get-available-book-count",
+                              new GetAvailableBookRequest(buyBookRequest.getBookId()), GetAvailableBookResponse.class);
         if(getAvailableBookResponse.getCount()>0)
                 return new BuyBookResponse(BuyBookResponse.Status.ACCEPTED);
 
