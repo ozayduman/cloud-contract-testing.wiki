@@ -67,6 +67,13 @@ public class BookStoreOrderController {
 
 }
 ```
+* Define RestTemplate bean in the Application class as below:
+```
+@Bean
+	public RestTemplate restTemplate(){
+		return new RestTemplate();
+	}
+```
 * DTOs:
 ```
 public class BuyBookRequest {
@@ -242,7 +249,7 @@ Add @AutoConfigureStubRunner annotation with the indicated fields below:
 				<extensions>true</extensions>
 				<configuration>
 					<testFramework>JUNIT5</testFramework>
-		--->			<baseClassForTests>com.retailbank.creditcheckservice.BaseContractTest</baseClassForTests>
+		--->			<baseClassForTests>com.bookstore.bookstoreinventoryprovider.BaseContractTest</baseClassForTests>
 				</configuration>
   
   ```
@@ -260,8 +267,76 @@ Add @AutoConfigureStubRunner annotation with the indicated fields below:
   }
   ```
     * mvn clean install to extend the test classes from the base class
-5. Fix our failing contract test
+5. Fix our failing contract test by defining Controller, Service and DTO classes as below:
+```
+@RestController
+public class GetAvailableBookController{
 
+    private final GetAvailableBookService getAvailableBookService;
+
+    public GetAvailableBookController(GetAvailableBookService getAvailableBookService) {
+        this.getAvailableBookService = getAvailableBookService;
+    }
+
+    @PostMapping("/get-available-book-count")
+    public GetAvailableBookResponse getAvailableBookCount(@RequestBody GetAvailableBookRequest getAvailableBookRequest){
+
+       GetAvailableBookResponse getAvailableBookResponse = getAvailableBookService.getAvailableBookCount(getAvailableBookRequest.getBookId());
+       return getAvailableBookResponse;
+    }
+}
+```
+```
+@Component
+public class GetAvailableBookService {
+
+    public GetAvailableBookResponse getAvailableBookCount(int bookId) {
+        return new GetAvailableBookResponse(4);
+    }
+}
+```
+```
+public class GetAvailableBookRequest {
+
+    private int bookId;
+
+    public GetAvailableBookRequest() {
+    }
+
+    public GetAvailableBookRequest(int bookId) {
+        this.bookId = bookId;
+    }
+
+    public int getBookId() {
+        return bookId;
+    }
+
+    public void setBookId(int bookId) {
+        this.bookId = bookId;
+    }
+}
+```
+```
+public class GetAvailableBookResponse {
+
+    private int count;
+
+    public GetAvailableBookResponse() {
+    }
+
+    public GetAvailableBookResponse(int count) {
+        this.count = count;
+    }
+
+    public int getCount() {
+        return count;
+    }
+
+    public void setCount(int count) {
+        this.count = count;
+    }
+}
+```
 ***
 
 On a side note, Contract Test only cares about the interservice communication,  so we do not implement service classes, we use mocks, stubs or fakes instead
