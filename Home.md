@@ -208,4 +208,60 @@ Contract.make {
 4. Analyze our stubs
 ### Switch back to our consumer
 1. Add Spring Cloud Contract StubRunner dependency
+> Stub Runner makes the following: 
+* Downloads stubs from repository
+* Extracts stub mappings from JAR into the memory
+* Starts WireMock
+* Imports stub mappings into WireMock instance
+* Test Executes
+2. Use and configure the StubRunner in our tests
+Add @AutoConfigureStubRunner annotation with the indicated fields below:
+    * Provide ids of stubs to run
+    * Maven group ID
+    * Maven artifact ID
+    * the version number
+    * Classifier
+    * Port to run stubs on
+    * finally add workOffline = true attribure (Use local repository)
+```
+@AutoConfigureStubRunner(ids = {"com.bookstore:bookstoreinventoryprovider:+:stubs:8080"},
+		stubsMode = StubRunnerProperties.StubsMode.LOCAL)
+```
+3. Fix failing test pass
+### Switch Back to the Provider side
+1. Use Spring Cloud Contract Verifier to generate contract verification tests
+    * analyze contract verification tests
+    * look at target/generated-test-sources/contracts...
+2. Execute contract verification tests
+3. Analyze test failures
+4. Configure and create our base contract test class (for the skeleton code because it is lost when builds) all our contract tests base from the base class 
+    * put BaseContractTest in test classes as below:
+  ```
+  <artifactId>spring-cloud-contract-maven-plugin</artifactId>
+				<version>3.1.0</version>
+				<extensions>true</extensions>
+				<configuration>
+					<testFramework>JUNIT5</testFramework>
+		--->			<baseClassForTests>com.retailbank.creditcheckservice.BaseContractTest</baseClassForTests>
+				</configuration>
+  
+  ```
+  ```
+  public class BaseContractTest {
 
+    @BeforeEach
+    public  void setup(){
+        final GetAvailableBookService getAvailableBookService = mock(GetAvailableBookService.class);
+        when(getAvailableBookService.getAvailableBookCount(1)).thenReturn(new GetAvailableBookResponse(4));
+        RestAssuredMockMvc.standaloneSetup(new GetAvailableBookController(getAvailableBookService));
+
+    }
+
+  }
+  ```
+    * mvn clean install to extend the test classes from the base class
+5. Fix our failing contract test
+
+***
+
+On a side note, Contract Test only cares about the interservice communication,  so we do not implement service classes, we use mocks, stubs or fakes instead
