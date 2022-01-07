@@ -220,7 +220,7 @@ Contract.make {
 ### **Section-3 :** Switch back to our consumer
 1. Add Spring Cloud Contract StubRunner dependency
     * dependency:
-       ```
+ ```
       <dependency>
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-starter-contract-stub-runner</artifactId>
@@ -238,14 +238,10 @@ Contract.make {
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
-      ``` 
+ ``` 
+
     * cloud version:
-      ```
-
-      <spring-cloud.version>2021.0.0</spring-cloud.version>
-
-      ```
-
+`<spring-cloud.version>2021.0.0</spring-cloud.version>`
 > Stub Runner makes the following: 
 * Downloads stubs from repository
 * Extracts stub mappings from JAR into the memory
