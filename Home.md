@@ -206,7 +206,7 @@ Contract.make {
 [INFO]
 ```
 4. Analyze our stubs
-### Switch back to our consumer
+### **Section-3 :** Switch back to our consumer
 1. Add Spring Cloud Contract StubRunner dependency
 > Stub Runner makes the following: 
 * Downloads stubs from repository
@@ -228,7 +228,7 @@ Add @AutoConfigureStubRunner annotation with the indicated fields below:
 		stubsMode = StubRunnerProperties.StubsMode.LOCAL)
 ```
 3. Fix failing test pass
-### **Section-3 : ** Switch Back to the Provider side
+### **Section-4 :** Switch Back to the Provider side
 1. Use Spring Cloud Contract Verifier to generate contract verification tests
     * analyze contract verification tests
     * look at target/generated-test-sources/contracts...
