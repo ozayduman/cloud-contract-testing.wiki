@@ -238,9 +238,11 @@ Contract.make {
 		</dependencies>
 	</dependencyManagement>
       ``` 
+    *
       ```
       <spring-cloud.version>2021.0.0</spring-cloud.version>
       ```
+
 > Stub Runner makes the following: 
 * Downloads stubs from repository
 * Extracts stub mappings from JAR into the memory
