@@ -1,5 +1,6 @@
 # Spring Cloud Contract Testing
 ## Work flow for book store scenario
+### Write a Failing Consumer-Side Test & Implement it
 1. Create a consumer project using [start.spring.io](https://start.spring.io) 
 * name: BookstoreOrderConsumer
 * group: com.bookstore
@@ -151,3 +152,60 @@ public class GetAvailableBookResponse {
     }
 }
 ```
+5. Run the test again and see the assertion changed as Connection Refused error.
+### Contract Creation Workflow
+1. Create a provide project using [start.spring.io](https://start.spring.io) 
+* name: BookStoreInventoryProvider
+* group: com.bookstore
+* artifact: bookstoreinventoryprovider
+* dependencies: Web, Contract Verifier Dependencies (contract definition language ability to create stubs &
+    ability to define contract verification tests)
+* click **generate** button
+
+2.  Create a <contract_named_consumer>.groovy file (resources/contracts/bookstoreorderconsumer/getAvailableBookCount.groovy file)
+     * Spring Cloud Contract default looks for contracts under test resources contracts directory 
+     * Declare expected request & response as below:
+*
+```
+import org.springframework.cloud.contract.spec.Contract
+
+Contract.make {
+    request {
+        method 'POST'
+        url '/get-available-book-count'
+        body """
+        {
+            "bookId" : 1
+        }
+        """
+        headers {
+            contentType applicationJson()
+        }
+    }
+    response {
+        status 200
+        body """
+        {
+            "count" : 4 
+        }
+        """
+        headers {
+            contentType applicationJson()
+        }
+    }
+}
+```
+3. Run clean install maven task with skipping tests to install stubs to local repository
+* ./mvnw clean install -DskipTests (we don't care about the functionality on the provider side yet)
+* when running without skipping tests we will get an error as below
+```
+[ERROR] Errors: 
+[ERROR]   ApplicationTest.validate_<name of the contract>:<line number> » IllegalState
+[INFO]
+[ERROR] Tests run: 2, Failures: 0, Errors: 1, Skipped: 0
+[INFO]
+```
+4. Analyze our stubs
+### Switch back to our consumer
+1. Add Spring Cloud Contract StubRunner dependency
+
